@@ -1,333 +1,644 @@
-// !$*UTF8*$!
-{
-	archiveVersion = 1;
-	classes = {
-	};
-	objectVersion = 77;
-	objects = {
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watched Movies</title>
+  <style>
+    :root {
+      --primary-color: #007aff;
+      --bg-color: #f2f2f7;
+      --card-bg: #ffffff;
+      --border-color: #e5e5ea;
+      --text-color: #000000;
+      --secondary-text: #8e8e93;
+      --star-color: #ffcc00;
+      --danger-color: #ff3b30;
+    }
 
-/* Begin PBXFileReference section */
-		CEE234E12FECF961006D3B59 /* movie app web.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "movie app web.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		CEE234E32FECF961006D3B59 /* movie app web */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "movie app web";
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding-bottom: 40px;
+    }
 
-/* Begin PBXFrameworksBuildPhase section */
-		CEE234DE2FECF961006D3B59 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-/* Begin PBXGroup section */
-		CEE234D82FECF961006D3B59 = {
-			isa = PBXGroup;
-			children = (
-				CEE234E32FECF961006D3B59 /* movie app web */,
-				CEE234E22FECF961006D3B59 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		CEE234E22FECF961006D3B59 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				CEE234E12FECF961006D3B59 /* movie app web.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-/* End PBXGroup section */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
 
-/* Begin PBXNativeTarget section */
-		CEE234E02FECF961006D3B59 /* movie app web */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = CEE234EC2FECF966006D3B59 /* Build configuration list for PBXNativeTarget "movie app web" */;
-			buildPhases = (
-				CEE234DD2FECF961006D3B59 /* Sources */,
-				CEE234DE2FECF961006D3B59 /* Frameworks */,
-				CEE234DF2FECF961006D3B59 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				CEE234E32FECF961006D3B59 /* movie app web */,
-			);
-			name = "movie app web";
-			packageProductDependencies = (
-			);
-			productName = "movie app web";
-			productReference = CEE234E12FECF961006D3B59 /* movie app web.app */;
-			productType = "com.apple.product-type.application";
-		};
-/* End PBXNativeTarget section */
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+    }
 
-/* Begin PBXProject section */
-		CEE234D92FECF961006D3B59 /* Project object */ = {
-			isa = PBXProject;
-			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
-				TargetAttributes = {
-					CEE234E02FECF961006D3B59 = {
-						CreatedOnToolsVersion = 26.0.1;
-					};
-				};
-			};
-			buildConfigurationList = CEE234DC2FECF961006D3B59 /* Build configuration list for PBXProject "movie app web" */;
-			developmentRegion = en;
-			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
-			mainGroup = CEE234D82FECF961006D3B59;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = CEE234E22FECF961006D3B59 /* Products */;
-			projectDirPath = "";
-			projectRoot = "";
-			targets = (
-				CEE234E02FECF961006D3B59 /* movie app web */,
-			);
-		};
-/* End PBXProject section */
+    .btn {
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+    }
 
-/* Begin PBXResourcesBuildPhase section */
-		CEE234DF2FECF961006D3B59 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXResourcesBuildPhase section */
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 600;
+    }
 
-/* Begin PBXSourcesBuildPhase section */
-		CEE234DD2FECF961006D3B59 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
+    .btn-danger {
+      color: var(--danger-color);
+    }
 
-/* Begin XCBuildConfiguration section */
-		CEE234EA2FECF966006D3B59 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		CEE234EB2FECF966006D3B59 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		CEE234ED2FECF966006D3B59 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "kotone.movie-app-web";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		CEE234EE2FECF966006D3B59 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "kotone.movie-app-web";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-/* End XCBuildConfiguration section */
+    .icon-btn {
+      font-size: 24px;
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
 
-/* Begin XCConfigurationList section */
-		CEE234DC2FECF961006D3B59 /* Build configuration list for PBXProject "movie app web" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CEE234EA2FECF966006D3B59 /* Debug */,
-				CEE234EB2FECF966006D3B59 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		CEE234EC2FECF966006D3B59 /* Build configuration list for PBXNativeTarget "movie app web" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CEE234ED2FECF966006D3B59 /* Debug */,
-				CEE234EE2FECF966006D3B59 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-/* End XCConfigurationList section */
-	};
-	rootObject = CEE234D92FECF961006D3B59 /* Project object */;
+    /* 検索バー & ソート */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background-color: var(--card-bg);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .segmented-control {
+      display: flex;
+      background-color: #e3e3e8;
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .segmented-control button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px;
+      font-size: 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .segmented-control button.active {
+      background-color: var(--card-bg);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      font-weight: 600;
+    }
+
+    /* リスト表示 */
+    .section-title {
+      font-size: 14px;
+      color: var(--secondary-text);
+      text-transform: uppercase;
+      margin: 16px 0 8px 8px;
+    }
+
+    .list-group {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .list-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .movie-info-main .title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .movie-info-main .date {
+      font-size: 13px;
+      color: var(--secondary-text);
+      margin-top: 2px;
+    }
+
+    .stars {
+      color: var(--star-color);
+      font-size: 14px;
+    }
+
+    /* モーダル (画面切り替え用) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .form-group {
+      margin-top: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--secondary-text);
+      margin-left: 12px;
+      margin-bottom: 6px;
+    }
+
+    .form-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .rating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .rating-row:last-child {
+      border-bottom: none;
+    }
+
+    .star-rating {
+      display: flex;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .star-rating .star {
+      font-size: 20px;
+      color: #d1d1d6;
+    }
+
+    .star-rating .star.active {
+      color: var(--star-color);
+    }
+
+    .add-criterion {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      background-color: rgba(0, 122, 255, 0.15);
+      color: var(--primary-color);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .info-row {
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .info-row .label {
+      width: 100px;
+      color: var(--secondary-text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- メイン画面 (一覧) -->
+  <div class="container" id="main-view">
+    <header>
+      <h1>Watched Movies</h1>
+      <button class="icon-btn" onclick="openFormModal()">＋</button>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Search movies" oninput="renderList()">
+      <div class="segmented-control">
+        <button id="sort-genre" class="active" onclick="setSort('genre')">Genre</button>
+        <button id="sort-date" onclick="setSort('date')">Date</button>
+        <button id="sort-rating" onclick="setSort('rating')">Rating</button>
+      </div>
+    </div>
+
+    <div id="movie-list-container"></div>
+  </div>
+
+  <!-- 詳細画面 -->
+  <div class="modal" id="detail-modal">
+    <div class="modal-header">
+      <button class="btn" onclick="closeModal('detail-modal')">＜ Back</button>
+      <h2>Detail</h2>
+      <button class="btn btn-danger" onclick="deleteCurrentMovie()">Trash</button>
+    </div>
+    <div class="container" id="detail-content"></div>
+  </div>
+
+  <!-- 追加 / 編集モーダル -->
+  <div class="modal" id="form-modal">
+    <div class="modal-header">
+      <button class="btn" onclick="closeModal('form-modal')">Cancel</button>
+      <h2 id="form-title">Add Movie</h2>
+      <button class="btn" id="save-btn" onclick="saveMovie()">Save</button>
+    </div>
+    <div class="container">
+      <form id="movie-form" onsubmit="event.preventDefault();">
+        <input type="hidden" id="movie-id">
+
+        <div class="form-group">
+          <label>TITLE</label>
+          <div class="form-card">
+            <input type="text" id="form-title-input" placeholder="Movie Title" required oninput="toggleSaveButton()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>GENRE & DATE</label>
+          <div class="form-card">
+            <select id="form-genre" style="margin-bottom: 10px;"></select>
+            <input type="date" id="form-date">
+          </div>
+        </div>
+
+        <!-- 評価 (Ratings) -->
+        <div class="form-group">
+          <label>RATINGS</label>
+          <div class="form-card">
+            <div id="criteria-list"></div>
+            <div class="add-criterion">
+              <input type="text" id="new-criterion-name" placeholder="New Category (e.g. Comedy)">
+              <button class="btn" onclick="addCriterion()">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 詳細 (Movie Details) -->
+        <div class="form-group">
+          <label>MOVIE DETAILS (OPTIONAL)</label>
+          <div class="form-card" style="display: flex; flex-direction: column; gap: 8px;">
+            <input type="number" id="form-year" placeholder="Release Year (e.g. 2010)">
+            <input type="text" id="form-director" placeholder="Director">
+            <input type="text" id="form-cast" placeholder="Cast">
+            <input type="number" id="form-duration" placeholder="Duration (minutes)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>MEMO</label>
+          <div class="form-card">
+            <textarea id="form-memo" rows="4" placeholder="Memo"></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GENRES = ["Action", "Comedy", "Drama", "Romance", "Horror", "Sci-Fi", "Other"];
+    const STORAGE_KEY = "movies_key_v5";
+
+    let movies = [];
+    let currentSort = "genre";
+    let editingCriteria = [];
+    let selectedMovieId = null;
+
+    // 初期化
+    window.onload = () => {
+      loadMovies();
+      setupGenreDropdown();
+      renderList();
+    };
+
+    function loadMovies() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      movies = data ? JSON.parse(data) : [];
+    }
+
+    function saveMoviesToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+    }
+
+    function setupGenreDropdown() {
+      const select = document.getElementById("form-genre");
+      select.innerHTML = GENRES.map(g => `<option value="${g}">${g}</option>`).join("");
+    }
+
+    // 平均評価計算
+    function calculateRating(criteria) {
+      if (!criteria || criteria.length === 0) return 0;
+      const total = criteria.reduce((sum, c) => sum + c.rating, 0);
+      return Math.round(total / criteria.length);
+    }
+
+    function setSort(option) {
+      currentSort = option;
+      document.querySelectorAll(".segmented-control button").forEach(b => b.classList.remove("active"));
+      document.getElementById(`sort-${option}`).classList.add("active");
+      renderList();
+    }
+
+    // リスト描画
+    function renderList() {
+      const searchText = document.getElementById("search-input").value.toLowerCase();
+      const filtered = movies.filter(m => m.title.toLowerCase().includes(searchText));
+      const container = document.getElementById("movie-list-container");
+      container.innerHTML = "";
+
+      if (currentSort === "genre") {
+        GENRES.forEach(genre => {
+          const genreMovies = filtered.filter(m => m.genre === genre);
+          if (genreMovies.length > 0) {
+            container.innerHTML += `<div class="section-title">${genre}</div>`;
+            container.innerHTML += `<div class="list-group">${genreMovies.map(renderMovieRow).join("")}</div>`;
+          }
+        });
+      } else {
+        let sorted = [...filtered];
+        if (currentSort === "date") {
+          sorted.sort((a, b) => new Date(b.watchedAt) - new Date(a.watchedAt));
+        } else if (currentSort === "rating") {
+          sorted.sort((a, b) => calculateRating(b.criteria) - calculateRating(a.criteria));
+        }
+        
+        const title = currentSort === "date" ? "Newest First" : "Highest Rated First";
+        container.innerHTML = `<div class="section-title">${title}</div><div class="list-group">${sorted.map(renderMovieRow).join("")}</div>`;
+      }
+    }
+
+    function renderMovieRow(movie) {
+      const rating = calculateRating(movie.criteria);
+      const stars = "★".repeat(rating);
+      return `
+        <div class="list-item" onclick="openDetailModal('${movie.id}')">
+          <div class="movie-info-main">
+            <div class="title">${escapeHtml(movie.title)}</div>
+            <div class="date">${movie.watchedAt}</div>
+          </div>
+          <div class="stars">${stars}</div>
+        </div>
+      `;
+    }
+
+    // 詳細画面
+    function openDetailModal(id) {
+      selectedMovieId = id;
+      const movie = movies.find(m => m.id === id);
+      if (!movie) return;
+
+      const rating = calculateRating(movie.criteria);
+      const content = document.getElementById("detail-content");
+
+      content.innerHTML = `
+        <h1 style="margin-bottom: 8px;">${escapeHtml(movie.title)}</h1>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <span class="badge">${movie.genre}</span>
+          <span style="color: var(--secondary-text);">${movie.watchedAt}</span>
+        </div>
+
+        <div class="form-group">
+          <label>RATINGS</label>
+          <div class="form-card">
+            <div class="rating-row" style="font-weight: bold;">
+              <span>Overall (Average)</span>
+              <span class="stars">${"★".repeat(rating)}</span>
+            </div>
+            ${movie.criteria.map(c => `
+              <div class="rating-row">
+                <span>${escapeHtml(c.name)}</span>
+                <span class="stars">${"★".repeat(c.rating)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        ${(movie.releaseYear || movie.director || movie.cast || movie.durationMinutes) ? `
+          <div class="form-group">
+            <label>MOVIE INFO</label>
+            <div class="form-card">
+              ${movie.releaseYear ? `<div class="info-row"><span class="label">Release</span><span>${movie.releaseYear}</span></div>` : ""}
+              ${movie.durationMinutes ? `<div class="info-row"><span class="label">Duration</span><span>${movie.durationMinutes} min</span></div>` : ""}
+              ${movie.director ? `<div class="info-row"><span class="label">Director</span><span>${escapeHtml(movie.director)}</span></div>` : ""}
+              ${movie.cast ? `<div class="info-row"><span class="label">Cast</span><span>${escapeHtml(movie.cast)}</span></div>` : ""}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="form-group">
+          <label>MEMO</label>
+          <div class="form-card">
+            <p style="white-space: pre-wrap;">${movie.memo ? escapeHtml(movie.memo) : "(No Memo)"}</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="margin-top: 24px;" onclick="openFormModal('${movie.id}')">✏️ Edit Movie</button>
+      `;
+
+      document.getElementById("detail-modal").classList.add("active");
+    }
+
+    function deleteCurrentMovie() {
+      if (selectedMovieId) {
+        movies = movies.filter(m => m.id !== selectedMovieId);
+        saveMoviesToStorage();
+        closeModal("detail-modal");
+        renderList();
+      }
+    }
+
+    // フォーム (追加・編集)
+    function openFormModal(id = null) {
+      const isEdit = !!id;
+      document.getElementById("form-title").innerText = isEdit ? "Edit Movie" : "Add Movie";
+      document.getElementById("movie-id").value = id || "";
+
+      if (isEdit) {
+        const movie = movies.find(m => m.id === id);
+        document.getElementById("form-title-input").value = movie.title;
+        document.getElementById("form-genre").value = movie.genre;
+        document.getElementById("form-date").value = movie.watchedAt;
+        document.getElementById("form-year").value = movie.releaseYear || "";
+        document.getElementById("form-director").value = movie.director || "";
+        document.getElementById("form-cast").value = movie.cast || "";
+        document.getElementById("form-duration").value = movie.durationMinutes || "";
+        document.getElementById("form-memo").value = movie.memo || "";
+        editingCriteria = JSON.parse(JSON.stringify(movie.criteria));
+      } else {
+        document.getElementById("movie-form").reset();
+        document.getElementById("form-date").value = new Date().toISOString().split("T")[0];
+        editingCriteria = [
+          { name: "Story", rating: 3 },
+          { name: "Visuals", rating: 3 },
+          { name: "Sound", rating: 3 },
+          { name: "Cast", rating: 3 }
+        ];
+      }
+
+      renderCriteriaInputs();
+      toggleSaveButton();
+      document.getElementById("form-modal").classList.add("active");
+    }
+
+    function renderCriteriaInputs() {
+      const container = document.getElementById("criteria-list");
+      container.innerHTML = editingCriteria.map((c, index) => `
+        <div class="rating-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" style="color: red; border: none; background: none; cursor: pointer;" onclick="removeCriterion(${index})">✕</button>
+            <span>${escapeHtml(c.name)}</span>
+          </div>
+          <div class="star-rating">
+            ${[1, 2, 3, 4, 5].map(star => `
+              <span class="star ${star <= c.rating ? 'active' : ''}" onclick="setRating(${index}, ${star})">★</span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setRating(index, value) {
+      editingCriteria[index].rating = value;
+      renderCriteriaInputs();
+    }
+
+    function addCriterion() {
+      const input = document.getElementById("new-criterion-name");
+      const name = input.value.trim();
+      if (name) {
+        editingCriteria.push({ name, rating: 3 });
+        input.value = "";
+        renderCriteriaInputs();
+      }
+    }
+
+    function removeCriterion(index) {
+      editingCriteria.splice(index, 1);
+      renderCriteriaInputs();
+    }
+
+    function toggleSaveButton() {
+      const title = document.getElementById("form-title-input").value.trim();
+      document.getElementById("save-btn").disabled = !title;
+    }
+
+  // GASのウェブアプリURLをここに貼る
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbybTd6EyqBdwn1u_T3oRkk6IUobHzl0a0slUvLD0yWyYim03Abr8SHQR1MEjWDIKZlX/exec";
+
+async function saveMovie() {
+  const id = document.getElementById("movie-id").value;
+  const title = document.getElementById("form-title-input").value.trim();
+  if (!title) return;
+
+  const movieData = {
+    id: id || crypto.randomUUID(),
+    title: title,
+    genre: document.getElementById("form-genre").value,
+    watchedAt: document.getElementById("form-date").value,
+    criteria: editingCriteria,
+    releaseYear: document.getElementById("form-year").value,
+    director: document.getElementById("form-director").value,
+    cast: document.getElementById("form-cast").value,
+    durationMinutes: document.getElementById("form-duration").value ? parseInt(document.getElementById("form-duration").value) : null,
+    memo: document.getElementById("form-memo").value
+  };
+
+  if (id) {
+    const index = movies.findIndex(m => m.id === id);
+    movies[index] = movieData;
+  } else {
+    movies.unshift(movieData);
+  }
+
+  // 1. ローカルストレージに保存
+  saveMoviesToStorage();
+
+  // 2. Googleスプレッドシートへ非同期で送信
+  try {
+    await fetch(GAS_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors", // CORSエラー回避
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(movieData)
+    });
+    console.log("スプレッドシートへ送信成功");
+  } catch (error) {
+    console.error("スプレッドシート送信エラー:", error);
+  }
+
+  closeModal("form-modal");
+
+  if (id && selectedMovieId === id) {
+    openDetailModal(id);
+  }
+  renderList();
 }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("active");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+  </script>
+</body>
+</html>
